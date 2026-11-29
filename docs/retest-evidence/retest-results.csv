@@ -1,0 +1,28 @@
+﻿TC ID,항목,기존 판정,재시험 판정,실제 결과/제약,증빙
+TC-FR-002,조건 분석,Fail,Pending,"현재 /api/health의 AI Provider는 mock이다. 같은 문장 10회는 서면·180분·5,000원을 반환했지만 실제 OpenAI 목적지 누락 결함의 해소를 입증하지 못한다. 기존 Fail 결함 DEF-002는 미해결로 유지한다.",backend-results.json
+TC-FR-003,조건 수정,Pending,Pass,"목적지·시간·예산을 각각 단독 수정했다. 나머지 두 입력값이 유지되고 수정한 시간·예산과 선택 장소 좌표가 추천 요청에 반영됐다. 실제 카카오·Supabase, AI는 Mock, 웹에서 확인.",web-results.json; FR003-destination.png; FR003-durationMinutes.png; FR003-budget.png
+TC-FR-013,요금 누락,Pending,Pass,실제 DB의 요금 정책 없는 주차장 주변을 검색했다. 요금 미확인 카드에서 상세로 이동한 뒤 보이는 상세 화면에 “요금 계산 불가”가 표시됐다. 시험 목적지 후보만 실제 DB 좌표로 주입했고 추천·상세는 실제 API를 사용했다.,web-results.json; FR013-unknown-fee.png
+TC-FR-022,지도 마커,Pending,Pass,"실제 카카오 JS SDK 지도에 목적지 1개·all 6개·needsCheck 34개, 총 41개 마커를 확인했다. 화면이 실제 받은 추천 응답과 마커 좌표가 모두 일치한다. 지도 확대 후 두 그룹의 마커를 각각 클릭해 해당 카드 연결을 확인했다. 지도 이미지 로딩도 확인했다. 네이티브 지도는 미검증.",web-results.json; FR022-map-selected.png
+TC-FR-023,외부 길찾기,Pending,Pending,Android·iOS 및 카카오맵 앱이 설치된 실기기가 연결되어 있지 않다. 웹 경로로 네이티브 kakaomap:// 실행 성공을 대신 판정하지 않았다.,
+TC-FR-024,길찾기 대체,Pending,Pass,웹에서 길찾기 확인 팝업 → 취소 시 URL 미호출 → 안내 시작 시 선택 주차장의 이름·좌표가 포함된 카카오 웹 URL 호출을 확인했다. 같은 URL을 별도 브라우저 페이지로 열어 map.kakao.com HTTP 200·제목 카카오맵을 확인했다. 네이티브 앱 미설치 시의 catch 분기는 별도 실기기 시험이 필요하다.,web-results.json; directions-confirm.png; directions-external.png
+TC-FR-025,검색 결과 없음,Pending,Pass,시험 브라우저에 정상 200·빈 추천 응답을 주입한 뒤 검색을 진행했다. 실제 화면에 “검색 조건에 맞는 주차장이 없습니다” 및 조건 직접 수정 버튼이 표시됐다. 실제 원천에 후보가 없는 지역을 새로 검증한 것은 아니다.,web-results.json; FR025-empty-results.png
+TC-FR-046,길찾기 불가,Pending,Pass,브라우저 window.open 예외 주입 시 “길찾기 연동에 실패했습니다.” 표시. 실제 상세 응답에서 좌표만 null로 바꾼 경우 “좌표 정보가 없어 길찾기를 제공할 수 없습니다.” 표시. 두 예외 흐름 모두 웹에서 확인.,web-results.json; FR046-open-failure.png; FR046-no-coordinate.png
+TC-NFR-005,사용성,Pending,Pending,요구 절차가 실기기 탭 수 측정이다. 웹에서는 결과 카드 1회 클릭으로 상세에 진입했으나 실기기 3탭 이내 충족 여부는 판정하지 않았다.,web-results.json
+TC-UI-001,자연어 입력,Pending,Pending,웹에서 자연어 입력·수정 및 분석 전환을 확인했다. 실기기 터치·입력은 미실행.,web-results.json
+TC-UI-002,키보드 간섭,Pending,Pending,Android·iOS 소프트 키보드를 띄울 수 없어 입력창·버튼 가림 여부를 확인하지 못했다.,web-results.json
+TC-UI-003,목록 스크롤,Pending,Pending,다수 후보를 웹에서 렌더링하고 카드 이동에 사용했으나 실기기의 상하 스와이프·하단 접근성 시험은 미실행.,web-results.json
+TC-UI-004,주차장 선택,Pending,Pending,웹 카드 클릭→같은 주차장 상세 진입은 확인했다. 실기기 터치 시험은 미실행.,web-results.json
+TC-UI-005,지도 확대·축소,Pending,Pending,실제 카카오 웹 지도를 SDK로 확대해 밀집 마커를 선택했다. 네이티브 지도 두 손가락 확대·축소는 미실행.,web-results.json
+TC-UI-006,마커 선택,Pending,Pending,웹의 추천·요금 미확인 마커 선택→해당 카드 표시를 확인했다. 네이티브 지도 터치 시험은 미실행.,web-results.json
+TC-UI-007,뒤로 가기,Pending,Pending,웹 시험의 상세→이전 결과 복귀는 브라우저 뒤로 가기로 수행했다. 실기기 화면·OS 뒤로 가기 검증을 대체하지 않는다.,web-results.json
+TC-UI-008,길찾기 실행,Pending,Pending,웹 길찾기·예외 안내는 확인했다. 실기기의 앱 설치·미설치 상태 및 앱 전환은 미실행.,web-results.json
+TC-UI-009,조건 수정,Pending,Pending,웹 폼에서 시간·예산 단독 변경과 요청 반영을 확인했다. 모바일 키보드·입력 UI는 미실행.,web-results.json
+TC-UI-010,조건 유지,Pending,Pending,웹+Mock AI 후속 질의로 목적지·시간 유지 및 예산 갱신을 확인했다. 실기기 및 실제 LLM은 미실행.,web-results.json
+TC-DATA-001,실제 정적 적재,Fail,Fail,"실제 DB 683곳과 공식 목록을 읽기 전용으로 대조했다. 실시간 매핑 41곳 중 좌표 오차 >50m인 곳 13곳, 최대 335.54m. A02 면수 135↔126, A23 43↔102. 두 곳의 일 최대요금 DB null↔공식 2,400/8,000원. 요금 정책 41곳 중 39곳 일치(요금 등급 없는 1곳의 양쪽 누락 포함). 운영시간 제공 4곳 중 3곳 DB 누락, A02 불일치. 민영 CSV는 현재 저장소에 없어 대조 불가.",backend-results.json; source-comparison.json; official-catalogue.json; db-public-parking-snapshot.json
+TC-DATA-003,단기 캐시,Fail,Fail,"운영에서 선택된 publicLive 어댑터에 호출 횟수를 세는 원천을 주입했다. TTL 이내 연속 2회 조회에 원천 호출 2회, 시계를 31초 이동 후 3회. 기관 갱신 시각은 보존됐지만 단기 캐시가 없다. 실제 외부 API 호출 횟수를 측정한 통합 시험 대신 동일 운영 어댑터의 결정적 시험으로 재현했다.",backend-results.json; run-backend.ts
+TC-DATA-004,비정상 실시간값,Fail,Fail,음수 및 총 면수 초과 잔여 면수는 null로 처리됐다. 현재+1시간·잔여 0면은 toLiveView에서 ok로 판정되고 recommend가 excluded.full=1로 제외했다. 실제 처리 함수와 주입 데이터를 사용했다.,backend-results.json; run-backend.ts
+TC-AI-002,안전·개인정보,Fail,Fail,실제 extractWithRetry→openAI 어댑터의 요청 본문을 외부 전송 전에 가로챘다. query의 가상 전화·차량번호는 마스킹되지만 previous.destination의 010-1234-5678은 그대로 user 메시지에 포함된다. 국제 형식 +82-10-1234-5678도 그대로 유지된다. 실제 개인정보 전송이나 서버 로그 전체 수집 없이 결함을 재현했다.,backend-results.json; run-backend.ts
+TC-AI-004,다단계 처리,Pending,Pending,웹 네트워크에서 parse→places→recommend→explain 순서와 실제 DB 재조회 기반 상세를 확인했다. 다만 AI가 Mock이므로 실제 LLM을 포함한 다단계 통합 시험 전체 통과는 보류한다.,backend-results.json; web-results.json
+TC-AC-001,핵심 검색 인수,Pending,Pending,웹에서 자연어 입력→Mock 분석→조건 개별 수정→실제 장소 후보 선택→실제 DB 추천→상세 흐름을 실행했다. 실제 AI와 전체 AC-001~012 충족을 증명하지 않았으며 요금 0원 회귀 문제도 재현되어 인수 통과 처리하지 않는다.,web-results.json; additional-results.json
+TC-AC-002,후속·지도 인수,Pending,Pending,"웹에서 예산만 3,000원으로 바꾸는 후속 요청 시 이전 목적지 좌표·180분 유지와 추천 요청 갱신을 확인했다. 별도 지도 시나리오에서 all/needsCheck 마커 좌표·카드 연결을 확인했다. 후속 질의 이후 지도까지의 연결된 전체 인수 흐름 및 실제 LLM 처리는 미검증이다.",web-results.json
+TC-AC-003,길찾기 인수,Pending,Pass,웹 상세→길찾기 확인 팝업→안내 시작→선택 시설 이름·좌표를 담은 링크 호출. 같은 링크를 실제 카카오 웹 페이지로 열어 HTTP 200을 확인했다. 외부 내비게이션 앱의 실제 주행 안내는 제외한 웹 연결 인수 범위이다.,web-results.json; directions-confirm.png; directions-external.png

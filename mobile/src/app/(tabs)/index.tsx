@@ -201,7 +201,6 @@ export default function Home() {
           </View>
         )}
 
-        <Text style={[s.sub, { textAlign: 'center' }]}>현재 가상(Mock) 데이터로 동작합니다.</Text>
       </ScrollView>
     </KeyboardAvoidingView>
   );
